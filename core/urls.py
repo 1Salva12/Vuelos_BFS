@@ -1,7 +1,8 @@
+# core/urls.py
 from django.contrib import admin
-from django.urls import path, include # Agrega include aquí
+from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('buscador.urls')), # Esto conecta con tu app
+    path('', include('buscador.urls')), # Esto conecta con buscador/urls.py
 ]

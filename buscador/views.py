@@ -29,16 +29,16 @@ def vista_algoritmo(request):
         
         if nodo_solucion:
             camino = []
-            nodo = nodo_solucion
-            while nodo is not None:
-                camino.append(nodo.get_datos())
-                nodo = nodo.get_padre()
+            actual = nodo_solucion
+            while actual is not None:
+                camino.append(actual.get_datos())
+                actual = actual.get_padre()
             camino.reverse()
             resultado = camino
 
-    # Ordenar ciudades para el dropdown
     ciudades = sorted(list(conexiones.keys()))
 
+    # AQUÍ ESTÁ LA CORRECCIÓN DE TU RENDER:
     return render(request, 'index.html', {
         'ciudades': ciudades,
         'resultado': resultado,
