@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscador de Rutas BFS</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 40px; background-color: #f0f2f5; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { color: #1a73e8; text-align: center; }
+        form { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+        select, button { padding: 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 16px; }
+        button { background-color: #1a73e8; color: white; border: none; cursor: pointer; font-weight: bold; }
+        button:hover { background-color: #1557b0; }
+        .result { margin-top: 30px; padding: 15px; background-color: #e8f0fe; border-left: 5px solid #1a73e8; border-radius: 4px; }
+        .city-tag { font-weight: bold; color: #1a73e8; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Buscador de Rutas (BFS)</h1>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <div>
+            <label>Ciudad de Origen:</label>
+            <select name="inicio" style="width: 100%;">
+                {% for c in ciudades %}
+                    <option value="{{ c }}" {% if c == inicio_sel %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label>Ciudad de Destino:</label>
+            <select name="destino" style="width: 100%;">
+                {% for c in ciudades %}
+                    <option value="{{ c }}" {% if c == destino_sel %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit">Calcular Mejor Ruta</button>
+    </form>
+
+    {% if resultado %}
+        <div class="result">
+            <h3>Ruta Encontrada:</h3>
+            <p>
+                {% for ciudad in resultado %}
+                    <span class="city-tag">{{ ciudad }}</span>{% if not forloop.last %} ➔ {% endif %}
+                {% endfor %}
+            </p>
+        </div>
+    {% elif request.method == "POST" %}
+        <div class="result" style="background-color: #fce8e6; border-left-color: #d93025;">
+            <p style="color: #d93025;">No existe una conexión entre estas ciudades.</p>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
